@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ĐỀ KIỂM TRA CUỐI KÌ II - TOÁN 10 (TRƯỜNG THPT TRƯNG VƯƠNG)</title>
+    
+    <!-- Cấu hình và tải MathJax để hiển thị công thức Toán -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            startup: {
+                pageReady: () => {
+                    return MathJax.startup.defaultPageReady().then(() => {
+                        console.log('MathJax initial rendering complete');
+                    });
+                }
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --success: #1e8e3e;
+            --danger: #d93025;
+            --bg: #f8f9fa;
+            --text: #202124;
+            --border: #dadce0;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg);
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            margin: 0;
+            color: var(--primary);
+        }
+        .header p {
+            font-style: italic;
+            color: #5f6368;
+        }
+        .section-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        .question {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed var(--border);
+        }
+        .question:last-child {
+            border-bottom: none;
+        }
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .option-label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 5px;
+            transition: background 0.2s;
+        }
+        .option-label:hover {
+            background: #f1f3f4;
+        }
+        .option-label input {
+            margin-right: 10px;
+        }
+        
+        /* True/False table styling */
+        .tf-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .tf-table th, .tf-table td {
+            border: 1px solid var(--border);
+            padding: 10px;
+            text-align: left;
+        }
+        .tf-table th {
+            background: #f1f3f4;
+            text-align: center;
+        }
+        .tf-table td:nth-child(2), .tf-table td:nth-child(3) {
+            text-align: center;
+            width: 80px;
+        }
+
+        /* Short answer input styling */
+        .short-answer-input {
+            padding: 8px 12px;
+            font-size: 16px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            width: 150px;
+            margin-left: 10px;
+        }
+
+        /* Buttons */
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            background: var(--primary);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 40px;
+            transition: background 0.3s;
+        }
+        .btn-submit:hover {
+            background: #1557b0;
+        }
+        .btn-submit:disabled {
+            background: #9aa0a6;
+            cursor: not-allowed;
+        }
+
+        /* Results and Solutions */
+        #result-container {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            background: #e6f4ea;
+            border-radius: 8px;
+            border: 1px solid var(--success);
+        }
+        #result-container h2 {
+            color: var(--success);
+            margin: 0 0 10px 0;
+        }
+        .solution {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: #fff8e1;
+            border-left: 4px solid #fbbc04;
+            border-radius: 4px;
+            font-size: 0.95em;
+        }
+        .solution-title {
+            font-weight: bold;
+            color: #d93025;
+            margin-bottom: 5px;
+        }
+        .correct-ans { color: var(--success); font-weight: bold; }
+        .wrong-ans { color: var(--danger); font-weight: bold; }
+        
+        .img-container {
+            text-align: center;
+            margin: 15px 0;
+        }
+        .img-container img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TRƯỜNG THPT TRƯNG VƯƠNG - NĂM HỌC 2024-2025</h1>
+        <h2>ĐỀ KIỂM TRA CUỐI HỌC KỲ II - Môn TOÁN 10</h2>
+        <p>Mã đề 101 - Thời gian làm bài: 90 phút, không kể thời gian phát đề</p>
+    </div>
+
+    <form id="quizForm">
+        
+        <!-- PHẦN I -->
+        <div class="section-title">PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.</div>
+        <p>Học sinh trả lời từ câu 1 đến câu 12. Mỗi câu hỏi học sinh chỉ chọn một phương án.</p>
+
+        <!-- Q1 -->
+        <div class="question" id="q1-container">
+            <div><b>Câu 1:</b> Trong một phép thử, gọi $A$ và $\overline{A}$ là hai biến cố đối nhau. Khẳng định nào sau đây đúng?</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q1" value="A"> <b>A.</b> $P(A) + P(\overline{A}) = 0$.</label>
+                <label class="option-label"><input type="radio" name="p1q1" value="B"> <b>B.</b> $P(A) = P(\overline{A})$.</label>
+                <label class="option-label"><input type="radio" name="p1q1" value="C"> <b>C.</b> $P(A) = 1 - P(\overline{A})$.</label>
+                <label class="option-label"><input type="radio" name="p1q1" value="D"> <b>D.</b> $P(A) = 1 + P(A)$.</label>
+            </div>
+            <div class="solution" id="sol-p1q1">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Với hai biến cố đối nhau $A$ và $\overline{A}$, ta luôn có tổng xác suất của chúng bằng 1: $P(A) + P(\overline{A}) = 1$.<br>
+                Suy ra $P(A) = 1 - P(\overline{A})$.<br>
+                <b>Đáp án đúng: C</b>
+            </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="question" id="q2-container">
+            <div><b>Câu 2:</b> Trong mặt phẳng tọa độ $Oxy$, cho elip $(E): \frac{x^2}{25} + \frac{y^2}{9} = 1$. Tiêu cự của elip $(E)$ bằng</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q2" value="A"> <b>A.</b> $16$.</label>
+                <label class="option-label"><input type="radio" name="p1q2" value="B"> <b>B.</b> $6$.</label>
+                <label class="option-label"><input type="radio" name="p1q2" value="C"> <b>C.</b> $4$.</label>
+                <label class="option-label"><input type="radio" name="p1q2" value="D"> <b>D.</b> $8$.</label>
+            </div>
+            <div class="solution" id="sol-p1q2">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Từ phương trình chính tắc của elip, ta có: $a^2 = 25, b^2 = 9$.<br>
+                Suy ra $c^2 = a^2 - b^2 = 25 - 9 = 16 \Rightarrow c = 4$.<br>
+                Tiêu cự của elip là $2c = 2 \cdot 4 = 8$.<br>
+                <b>Đáp án đúng: D</b>
+            </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="question" id="q3-container">
+            <div><b>Câu 3:</b> Cho 20 điểm phân biệt và không có ba điểm nào thẳng hàng. Hỏi có thể lập được bao nhiêu tam giác có 3 đỉnh là 3 điểm trong 20 điểm đã cho?</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q3" value="A"> <b>A.</b> $1140$.</label>
+                <label class="option-label"><input type="radio" name="p1q3" value="B"> <b>B.</b> $6840$.</label>
+                <label class="option-label"><input type="radio" name="p1q3" value="C"> <b>C.</b> $8000$.</label>
+                <label class="option-label"><input type="radio" name="p1q3" value="D"> <b>D.</b> $60$.</label>
+            </div>
+            <div class="solution" id="sol-p1q3">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Mỗi tam giác được tạo thành tương ứng với việc chọn ra 3 điểm từ 20 điểm (không phân biệt thứ tự).<br>
+                Số tam giác lập được là: $C_{20}^3 = \frac{20 \times 19 \times 18}{3 \times 2 \times 1} = 1140$.<br>
+                <b>Đáp án đúng: A</b>
+            </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="question" id="q4-container">
+            <div><b>Câu 4:</b> Có 3 cặp vợ chồng mua 6 vé xem phim với các chỗ ngồi liên tiếp nhau trên cùng một hàng ghế. Hỏi có bao nhiêu cách xếp chỗ ngồi sao cho mỗi cặp vợ chồng đều ngồi cạnh nhau?</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q4" value="A"> <b>A.</b> $48$.</label>
+                <label class="option-label"><input type="radio" name="p1q4" value="B"> <b>B.</b> $24$.</label>
+                <label class="option-label"><input type="radio" name="p1q4" value="C"> <b>C.</b> $120$.</label>
+                <label class="option-label"><input type="radio" name="p1q4" value="D"> <b>D.</b> $36$.</label>
+            </div>
+            <div class="solution" id="sol-p1q4">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Coi mỗi cặp vợ chồng là một khối thống nhất. Ta có 3 khối. Số cách xếp 3 khối này vào hàng ghế là $3!$ cách.<br>
+                Trong mỗi khối, 2 vợ chồng có thể đổi chỗ cho nhau nên có $2! = 2$ cách xếp.<br>
+                Theo quy tắc nhân, tổng số cách xếp chỗ là: $3! \times 2 \times 2 \times 2 = 6 \times 8 = 48$ (cách).<br>
+                <b>Đáp án đúng: A</b>
+            </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="question" id="q5-container">
+            <div><b>Câu 5:</b> Trong các khẳng định sau, khẳng định nào đúng?</div>
+            <div class="options" style="grid-template-columns: 1fr; gap: 15px;">
+                <label class="option-label"><input type="radio" name="p1q5" value="A"> <b>A.</b> $(a+b)^4 = a^4 + b^4$.</label>
+                <label class="option-label"><input type="radio" name="p1q5" value="B"> <b>B.</b> $(a-b)^4 = a^4 - b^4$.</label>
+                <label class="option-label"><input type="radio" name="p1q5" value="C"> <b>C.</b> $(a-b)^4 = a^4 - 4a^3b + 6a^2b^2 - 4ab^3 - b^4$.</label>
+                <label class="option-label"><input type="radio" name="p1q5" value="D"> <b>D.</b> $(a+b)^4 = a^4 + 4a^3b + 6a^2b^2 + 4ab^3 + b^4$.</label>
+            </div>
+            <div class="solution" id="sol-p1q5">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Theo công thức nhị thức Newton:<br>
+                $(a+b)^4 = C_4^0 a^4 + C_4^1 a^3b + C_4^2 a^2b^2 + C_4^3 ab^3 + C_4^4 b^4 = a^4 + 4a^3b + 6a^2b^2 + 4ab^3 + b^4$.<br>
+                Khẳng định C sai dấu ở số hạng cuối cùng (phải là $+b^4$).<br>
+                <b>Đáp án đúng: D</b>
+            </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="question" id="q6-container">
+            <div><b>Câu 6:</b> Có bao nhiêu số hạng trong khai triển nhị thức $(2-x)^5$?</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q6" value="A"> <b>A.</b> $6$.</label>
+                <label class="option-label"><input type="radio" name="p1q6" value="B"> <b>B.</b> $5$.</label>
+                <label class="option-label"><input type="radio" name="p1q6" value="C"> <b>C.</b> $7$.</label>
+                <label class="option-label"><input type="radio" name="p1q6" value="D"> <b>D.</b> $4$.</label>
+            </div>
+            <div class="solution" id="sol-p1q6">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Khai triển nhị thức $(a+b)^n$ sẽ có $n + 1$ số hạng.<br>
+                Với nhị thức $(2-x)^5$, số mũ $n = 5$ nên sẽ có $5 + 1 = 6$ số hạng.<br>
+                <b>Đáp án đúng: A</b>
+            </div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="question" id="q7-container">
+            <div><b>Câu 7:</b> Giải bóng đá nam dành cho học sinh khối 10 trường THPT Trưng Vương có 8 đội tham gia, trong đó có đội lớp 10A1 và đội lớp 10A2. Ban tổ chức cho bốc thăm để chia thành 2 bảng, gồm bảng A và bảng B. Tính xác suất để đội lớp 10A1 và đội lớp 10A2 nằm chung bảng.</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q7" value="A"> <b>A.</b> $\frac{1}{3}$.</label>
+                <label class="option-label"><input type="radio" name="p1q7" value="B"> <b>B.</b> $\frac{3}{7}$.</label>
+                <label class="option-label"><input type="radio" name="p1q7" value="C"> <b>C.</b> $\frac{4}{7}$.</label>
+                <label class="option-label"><input type="radio" name="p1q7" value="D"> <b>D.</b> $\frac{1}{2}$.</label>
+            </div>
+            <div class="solution" id="sol-p1q7">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Việc chia 8 đội thành 2 bảng A, B (mỗi bảng 4 đội) tương đương với việc chọn 4 đội vào bảng A, số còn lại vào bảng B. Không gian mẫu: $n(\Omega) = C_8^4 = 70$.<br>
+                Để 10A1 và 10A2 nằm chung bảng, có 2 trường hợp:<br>
+                - TH1: Cả hai nằm ở bảng A. Ta chọn thêm 2 đội từ 6 đội còn lại cho bảng A: $C_6^2 = 15$ cách.<br>
+                - TH2: Cả hai nằm ở bảng B. Tức là ta chọn 4 đội cho bảng A từ 6 đội kia: $C_6^4 = 15$ cách.<br>
+                Số kết quả thuận lợi: $n(A) = 15 + 15 = 30$.<br>
+                Xác suất: $P = \frac{30}{70} = \frac{3}{7}$.<br>
+                <b>Đáp án đúng: B</b>
+            </div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="question" id="q8-container">
+            <div><b>Câu 8:</b> Trong khai triển khai triển nhị thức $(x+2y)^4$, hệ số của số hạng có số mũ của x bằng với số mũ của y là</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q8" value="A"> <b>A.</b> $16$.</label>
+                <label class="option-label"><input type="radio" name="p1q8" value="B"> <b>B.</b> $24$.</label>
+                <label class="option-label"><input type="radio" name="p1q8" value="C"> <b>C.</b> $36$.</label>
+                <label class="option-label"><input type="radio" name="p1q8" value="D"> <b>D.</b> $12$.</label>
+            </div>
+            <div class="solution" id="sol-p1q8">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Số hạng tổng quát trong khai triển là: $T_{k+1} = C_4^k \cdot x^{4-k} \cdot (2y)^k = C_4^k \cdot 2^k \cdot x^{4-k} \cdot y^k$.<br>
+                Để số mũ của $x$ bằng số mũ của $y$, ta có: $4 - k = k \Leftrightarrow 2k = 4 \Leftrightarrow k = 2$.<br>
+                Hệ số của số hạng đó là: $C_4^2 \cdot 2^2 = 6 \cdot 4 = 24$.<br>
+                <b>Đáp án đúng: B</b>
+            </div>
+        </div>
+
+        <!-- Q9 -->
+        <div class="question" id="q9-container">
+            <div><b>Câu 9:</b> Bạn Mai dự định đặt mật khẩu cho vali của mình bằng dãy có 3 kí tự là các chữ số. Hỏi có bao nhiêu cách để bạn Mai có thể đặt một mật khẩu cho vali?</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q9" value="A"> <b>A.</b> $729$.</label>
+                <label class="option-label"><input type="radio" name="p1q9" value="B"> <b>B.</b> $900$.</label>
+                <label class="option-label"><input type="radio" name="p1q9" value="C"> <b>C.</b> $1000$.</label>
+                <label class="option-label"><input type="radio" name="p1q9" value="D"> <b>D.</b> $720$.</label>
+            </div>
+            <div class="solution" id="sol-p1q9">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Mật khẩu gồm 3 kí tự, mỗi kí tự là một chữ số từ 0 đến 9 (có 10 cách chọn cho mỗi vị trí).<br>
+                Theo quy tắc nhân, số cách đặt mật khẩu là: $10 \times 10 \times 10 = 1000$ (cách).<br>
+                <b>Đáp án đúng: C</b>
+            </div>
+        </div>
+
+        <!-- Q10 -->
+        <div class="question" id="q10-container">
+            <div><b>Câu 10:</b> Trong mặt phẳng tọa độ $Oxy$, cho đường thẳng $d: \begin{cases} x = 5 + t \\ y = -9 - 2t \end{cases}$. Phương trình tổng quát của đường thẳng $d$ là</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q10" value="A"> <b>A.</b> $2x + y - 1 = 0$.</label>
+                <label class="option-label"><input type="radio" name="p1q10" value="B"> <b>B.</b> $x + 2y - 2 = 0$.</label>
+                <label class="option-label"><input type="radio" name="p1q10" value="C"> <b>C.</b> $2x + 3y + 1 = 0$.</label>
+                <label class="option-label"><input type="radio" name="p1q10" value="D"> <b>D.</b> $2x + y + 1 = 0$.</label>
+            </div>
+            <div class="solution" id="sol-p1q10">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Đường thẳng $d$ đi qua điểm $M(5; -9)$ và có vectơ chỉ phương $\vec{u} = (1; -2)$.<br>
+                Suy ra vectơ pháp tuyến của $d$ là $\vec{n} = (2; 1)$.<br>
+                Phương trình tổng quát của $d$: $2(x - 5) + 1(y + 9) = 0 \Leftrightarrow 2x + y - 10 + 9 = 0 \Leftrightarrow 2x + y - 1 = 0$.<br>
+                <b>Đáp án đúng: A</b>
+            </div>
+        </div>
+
+        <!-- Q11 -->
+        <div class="question" id="q11-container">
+            <div><b>Câu 11:</b> Trong mặt phẳng tọa độ $Oxy$, cho đường tròn $(C): x^2 + y^2 + 2x - 4y + 1 = 0$. Đường tròn $(C)$ có bán kính $R$ bằng</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q11" value="A"> <b>A.</b> $\sqrt{2}$.</label>
+                <label class="option-label"><input type="radio" name="p1q11" value="B"> <b>B.</b> $2$.</label>
+                <label class="option-label"><input type="radio" name="p1q11" value="C"> <b>C.</b> $4$.</label>
+                <label class="option-label"><input type="radio" name="p1q11" value="D"> <b>D.</b> $1$.</label>
+            </div>
+            <div class="solution" id="sol-p1q11">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Từ phương trình đường tròn $x^2 + y^2 - 2ax - 2by + c = 0$, ta có $a = -1, b = 2, c = 1$.<br>
+                Bán kính của đường tròn là: $R = \sqrt{a^2 + b^2 - c} = \sqrt{(-1)^2 + 2^2 - 1} = \sqrt{1 + 4 - 1} = \sqrt{4} = 2$.<br>
+                <b>Đáp án đúng: B</b>
+            </div>
+        </div>
+
+        <!-- Q12 -->
+        <div class="question" id="q12-container">
+            <div><b>Câu 12:</b> Gieo ngẫu nhiên một con xúc sắc cân đối đồng chất hai lần. Tính xác suất để số chấm của hai lần gieo là khác nhau.</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q12" value="A"> <b>A.</b> $\frac{2}{3}$.</label>
+                <label class="option-label"><input type="radio" name="p1q12" value="B"> <b>B.</b> $\frac{1}{2}$.</label>
+                <label class="option-label"><input type="radio" name="p1q12" value="C"> <b>C.</b> $\frac{5}{6}$.</label>
+                <label class="option-label"><input type="radio" name="p1q12" value="D"> <b>D.</b> $\frac{1}{6}$.</label>
+            </div>
+            <div class="solution" id="sol-p1q12">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Số phần tử không gian mẫu khi gieo xúc xắc 2 lần: $n(\Omega) = 6 \times 6 = 36$.<br>
+                Số trường hợp số chấm hai lần gieo giống nhau là 6 trường hợp: (1,1), (2,2), ..., (6,6).<br>
+                Suy ra số trường hợp số chấm khác nhau là: $36 - 6 = 30$.<br>
+                Xác suất cần tính: $P = \frac{30}{36} = \frac{5}{6}$.<br>
+                <b>Đáp án đúng: C</b>
+            </div>
+        </div>
+
+        <!-- PHẦN II -->
+        <div class="section-title">PHẦN II. Câu trắc nghiệm đúng sai.</div>
+        <p>Học sinh trả lời từ câu 1 đến câu 4. Trong mỗi ý a), b), c), d) ở mỗi câu, học sinh chọn đúng hoặc sai.</p>
+
+        <!-- P2 Q1 -->
+        <div class="question" id="p2q1-container">
+            <div><b>Câu 1:</b> Trong hộp có chứa 3 bi xanh, 4 bi đỏ, 5 bi vàng, các viên bi có kích thước và khối lượng như nhau. Lấy ngẫu nhiên ra 3 viên bi.</div>
+            <table class="tf-table">
+                <tr><th>Phát biểu</th><th>Đúng</th><th>Sai</th></tr>
+                <tr>
+                    <td><b>a)</b> Số phần tử của không gian mẫu là $220$.</td>
+                    <td><input type="radio" name="p2q1a" value="True"></td>
+                    <td><input type="radio" name="p2q1a" value="False"></td>
+                </tr>
+                <tr>
+                    <td><b>b)</b> Xác suất để lấy được 3 viên bi màu đỏ là $\frac{1}{55}$.</td>
+                    <td><input type="radio" name="p2q1b" value="True"></td>
+                    <td><input type="radio" name="p2q1b" value="False"></td>
+                </tr>
+                <tr>
+                    <td><b>c)</b> Xác suất để lấy được 3 viên bi không có màu đỏ là $\frac{54}{55}$.</td>
+                    <td><input type="radio" name="p2q1c" value="True"></td>
+                    <td><input type="radio" name="p2q1c" value="False"></td>
+                </tr>
+                <tr>
+                    <td><b>d)</b> Xác suất để lấy được 3 viên bi đủ cả 3 màu là $\frac{3}{11}$.</td>
+                    <td><input type="radio" name="p2q1d" value="True"></td>
+                    <td><input type="radio" name="p2q1d" value="False"></td>
+                </tr>
+            </table>
+            <div class="solution" id="sol-p2q1">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Tổng số bi trong hộp là $3+4+5 = 12$ viên.<br>
+                - <b>a) Đúng:</b> Số phần tử không gian mẫu (chọn 3 từ 12): $C_{12}^3 = 220$.<br>
+                - <b>b) Đúng:</b> Chọn 3 bi đỏ từ 4 bi đỏ: $C_4^3 = 4$. Xác suất: $P = \frac{4}{220} = \frac{1}{55}$.<br>
+                - <b>c) Sai:</b> Lấy 3 bi không có màu đỏ tức là chỉ lấy từ 8 viên bi (3 xanh + 5 vàng). Số cách là $C_8^3 = 56$. Xác suất: $P = \frac{56}{220} = \frac{14}{55}$, không phải $\frac{54}{55}$.<br>
+                - <b>d) Đúng:</b> Lấy 3 bi đủ 3 màu (1 xanh, 1 đỏ, 1 vàng): $3 \times 4 \times 5 = 60$ cách. Xác suất: $P = \frac{60}{220} = \frac{3}{11}$.
+            </div>
+        </div>
+
+        <!-- P2 Q2 -->
+        <div class="question" id="p2q2-container">
+            <div><b>Câu 2:</b> Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $A(-1; 2)$, $B(2; 1)$ và đường thẳng $\Delta: x + y - 5 = 0$.</div>
+            <table class="tf-table">
+                <tr><th>Phát biểu</th><th>Đúng</th><th>Sai</th></tr>
+                <tr>
+                    <td><b>a)</b> Đường thẳng $AB$ có vectơ pháp tuyến $\vec{n} = (3; -1)$.</td>
+                    <td><input type="radio" name="p2q2a" value="True"></td>
+                    <td><input type="radio" name="p2q2a" value="False"></td>
+                </tr>
+                <tr>
+                    <td><b>b)</b> Đường thẳng $AB$ có phương trình là $x + 3y - 5 = 0$.</td>
+                    <td><input type="radio" name="p2q2b" value="True"></td>
+                    <td><input type="radio" name="p2q2b" value="False"></td>
+                </tr>
+                <tr>
+                    <td><b>c)</b> Gọi $\alpha$ là góc giữa đường thẳng $AB$ và đường thẳng $\Delta$. Khi đó: $\cos \alpha = \frac{2\sqrt{5}}{5}$.</td>
+                    <td><input type="radio" name="p2q2c" value="True"></td>
+                    <td><input type="radio" name="p2q2c" value="False"></td>
+                </tr>
+                <tr>
+                    <td><b>d)</b> Đường thẳng $AB$ cắt đường thẳng $\Delta$ tại điểm $M(5; 0)$.</td>
+                    <td><input type="radio" name="p2q2d" value="True"></td>
+                    <td><input type="radio" name="p2q2d" value="False"></td>
+                </tr>
+            </table>
+            <div class="solution" id="sol-p2q2">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Ta có $\vec{AB} = (3; -1)$. Đây là vectơ chỉ phương của đường thẳng $AB$.<br>
+                - <b>a) Sai:</b> Vectơ pháp tuyến của $AB$ là $\vec{n} = (1; 3)$, không phải $(3; -1)$.<br>
+                - <b>b) Đúng:</b> Phương trình $AB$ đi qua $B(2; 1)$, VTPT $(1; 3)$: $1(x-2) + 3(y-1) = 0 \Leftrightarrow x + 3y - 5 = 0$.<br>
+                - <b>c) Đúng:</b> VTPT của $AB$ là $\vec{n}_{AB} = (1; 3)$, VTPT của $\Delta$ là $\vec{n}_{\Delta} = (1; 1)$.<br>
+                $\cos \alpha = \frac{|1\cdot 1 + 3\cdot 1|}{\sqrt{1^2+3^2} \cdot \sqrt{1^2+1^2}} = \frac{4}{\sqrt{10}\sqrt{2}} = \frac{4}{2\sqrt{5}} = \frac{2}{\sqrt{5}} = \frac{2\sqrt{5}}{5}$.<br>
+                - <b>d) Đúng:</b> Tọa độ giao điểm là nghiệm hệ $\begin{cases} x + 3y - 5 = 0 \\ x + y - 5 = 0 \end{cases} \Rightarrow 2y = 0 \Rightarrow y = 0, x = 5$. Vậy $M(5; 0)$.
+            </div>
+        </div>
+
+        <!-- P2 Q3 -->
+        <div class="question" id="p2q3-container">
+            <div><b>Câu 3:</b> Hình vẽ sau mô phỏng một trạm thu phát sóng điện thoại di động đặt ở vị trí $I$ có tọa độ $(-2; 1)$ trong mặt phẳng tọa độ (đơn vị trên hai trục là ki-lô-mét), trạm thu phát sóng đó được thiết kế với bán kính phủ sóng là 3 km.</div>
+            <div class="img-container">
+                <img src="3II.png" alt="Đồ thị Câu 3 Phần 2 - Vui lòng đặt file 3II.png cùng thư mục">
+            </div>
+            <table class="tf-table">
+                <tr><th>Phát biểu</th><th>Đúng</th><th>Sai</th></tr>
+                <tr>
+                    <td><b>a)</b> Phương trình đường tròn mô tả ranh giới bên ngoài của vùng phủ sóng là $(x+2)^2 + (y-1)^2 = 9$.</td>
+                    <td><input type="radio" name="p2q3a" value="True"></td>
+                    <td><input type="radio" name="p2q3a" value="False"></td>
+                </tr>
+                <tr>
+                    <td><b>b)</b> Người dùng điện thoại ở vị trí $A(-4; 3)$ thì không thể sử dụng dịch vụ của trạm này.</td>
+                    <td><input type="radio" name="p2q3b" value="True"></td>
+                    <td><input type="radio" name="p2q3b" value="False"></td>
+                </tr>
+                <tr>
+                    <td><b>c)</b> Tính theo đường chim bay, khoảng cách ngắn nhất để một người ở vị trí $A(-3; 4)$ di chuyển được tới vùng phủ sóng (làm tròn kết quả đến hàng phần trăm) là $0,16$ km.</td>
+                    <td><input type="radio" name="p2q3c" value="True"></td>
+                    <td><input type="radio" name="p2q3c" value="False"></td>
+                </tr>
+                <tr>
+                    <td><b>d)</b> Khoảng cách lớn nhất giữa hai điểm trong vùng phủ sóng của trạm thu phát sóng này là 9 km.</td>
+                    <td><input type="radio" name="p2q3d" value="True"></td>
+                    <td><input type="radio" name="p2q3d" value="False"></td>
+                </tr>
+            </table>
+            <div class="solution" id="sol-p2q3">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Tâm $I(-2; 1)$ và bán kính $R = 3$.<br>
+                - <b>a) Đúng:</b> Phương trình là $(x+2)^2 + (y-1)^2 = 3^2 = 9$.<br>
+                - <b>b) Sai:</b> Khoảng cách từ $A(-4; 3)$ đến tâm $I$ là $IA = \sqrt{(-4+2)^2 + (3-1)^2} = \sqrt{4+4} = \sqrt{8} < 3$. Điểm này nằm trong vùng phủ sóng nên có thể sử dụng dịch vụ.<br>
+                - <b>c) Đúng:</b> Khoảng cách từ $A(-3; 4)$ đến tâm $I$ là $IA = \sqrt{(-3+2)^2 + (4-1)^2} = \sqrt{1+9} = \sqrt{10} \approx 3,162$ km. Điểm $A$ ở ngoài vùng phủ sóng. Quãng đường di chuyển ngắn nhất để vào vùng là $IA - R = \sqrt{10} - 3 \approx 0,162$ km. Làm tròn là $0,16$ km.<br>
+                - <b>d) Sai:</b> Khoảng cách lớn nhất giữa hai điểm trong vùng phủ sóng chính là đường kính của đường tròn, bằng $2R = 6$ km, không phải $9$ km.
+            </div>
+        </div>
+
+        <!-- P2 Q4 -->
+        <div class="question" id="p2q4-container">
+            <div><b>Câu 4:</b> Cho khai triển $(1 - 2x)^5 = a_0 + a_1 x^1 + a_2 x^2 + a_3 x^3 + a_4 x^4 + a_5 x^5$.</div>
+            <table class="tf-table">
+                <tr><th>Phát biểu</th><th>Đúng</th><th>Sai</th></tr>
+                <tr>
+                    <td><b>a)</b> $a_5 = -32$.</td>
+                    <td><input type="radio" name="p2q4a" value="True"></td>
+                    <td><input type="radio" name="p2q4a" value="False"></td>
+                </tr>
+                <tr>
+                    <td><b>b)</b> $a_3 + a_4 = 0$.</td>
+                    <td><input type="radio" name="p2q4b" value="True"></td>
+                    <td><input type="radio" name="p2q4b" value="False"></td>
+                </tr>
+                <tr>
+                    <td><b>c)</b> $a_0 + a_2 + a_4 = a_1 + a_3 + a_5$.</td>
+                    <td><input type="radio" name="p2q4c" value="True"></td>
+                    <td><input type="radio" name="p2q4c" value="False"></td>
+                </tr>
+                <tr>
+                    <td><b>d)</b> $a_0 + a_1 + a_2 + a_3 + a_4 + a_5 = 1$.</td>
+                    <td><input type="radio" name="p2q4d" value="True"></td>
+                    <td><input type="radio" name="p2q4d" value="False"></td>
+                </tr>
+            </table>
+            <div class="solution" id="sol-p2q4">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Ta có số hạng tổng quát của khai triển $(1 - 2x)^5$ là $C_5^k \cdot 1^{5-k} \cdot (-2x)^k = C_5^k (-2)^k x^k$. Từ đó $a_k = C_5^k (-2)^k$.<br>
+                - <b>a) Đúng:</b> $a_5 = C_5^5 (-2)^5 = 1 \cdot (-32) = -32$.<br>
+                - <b>b) Đúng:</b> $a_3 = C_5^3 (-2)^3 = 10 \cdot (-8) = -80$. $a_4 = C_5^4 (-2)^4 = 5 \cdot 16 = 80$. Tổng $a_3 + a_4 = -80 + 80 = 0$.<br>
+                - <b>c) Sai:</b> Nếu $a_0 + a_2 + a_4 = a_1 + a_3 + a_5 \Leftrightarrow a_0 - a_1 + a_2 - a_3 + a_4 - a_5 = 0$. Giá trị vế trái chính là tổng khai triển khi $x = -1$, tức là $(1 - 2(-1))^5 = 3^5 = 243 \neq 0$.<br>
+                - <b>d) Sai:</b> Tổng tất cả các hệ số nhận được bằng cách thay $x = 1$ vào khai triển: $(1 - 2(1))^5 = (-1)^5 = -1 \neq 1$.
+            </div>
+        </div>
+
+        <!-- PHẦN III -->
+        <div class="section-title">PHẦN III. Câu trắc nghiệm trả lời ngắn.</div>
+        <p>Học sinh trả lời từ câu 1 đến câu 6. Nhập số vào ô trống.</p>
+
+        <!-- P3 Q1 -->
+        <div class="question" id="p3q1-container">
+            <div><b>Câu 1:</b> Một nhóm hành khách, gồm 4 nam và 3 nữ, lên một chiếc xe buýt. Trên xe có 8 ghế trống, trong đó có 5 ghế cạnh cửa sổ. Hỏi có bao nhiêu cách xếp chỗ ngồi cho nhóm hành khách này sao cho các hành khách nữ đều được ngồi cạnh cửa sổ?</div>
+            KQ: <input type="text" class="short-answer-input" id="p3q1">
+            <div class="solution" id="sol-p3q1">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Đầu tiên, xếp 3 hành khách nữ vào 3 trong 5 ghế cạnh cửa sổ. Số cách chọn và sắp xếp là: $A_5^3 = 5 \times 4 \times 3 = 60$ (cách).<br>
+                Sau khi xếp 3 nữ, xe buýt còn lại $8 - 3 = 5$ ghế trống (gồm 2 ghế cửa sổ và 3 ghế không cửa sổ).<br>
+                Xếp 4 hành khách nam vào 4 trong 5 ghế trống còn lại. Số cách là: $A_5^4 = 5 \times 4 \times 3 \times 2 = 120$ (cách).<br>
+                Theo quy tắc nhân, tổng số cách xếp chỗ là: $60 \times 120 = 7200$ (cách).<br>
+                <b>Đáp án: 7200</b>
+            </div>
+        </div>
+
+        <!-- P3 Q2 -->
+        <div class="question" id="p3q2-container">
+            <div><b>Câu 2:</b> Trong công viên có một cái ghế được tạo hình là một đường thẳng $\Delta$ đặt trong một khung tròn $(C)$ như hình minh họa. Nếu đặt trong mặt phẳng tọa độ $Oxy$ thích hợp, cho đường tròn $(C)$ có tâm $I(3; 2)$ và phương trình đường thẳng $\Delta: x - y + 1 = 0$. Biết $\Delta$ cắt đường tròn $(C)$ tại hai điểm $A$ và $B$ sao cho tam giác $IAB$ vuông. Tính bán kính của đường tròn $(C)$.</div>
+            <div class="img-container">
+                <img src="2III.png" alt="Hình Câu 2 Phần 3 - Vui lòng đặt file 2III.png cùng thư mục">
+            </div>
+            KQ: <input type="text" class="short-answer-input" id="p3q2">
+            <div class="solution" id="sol-p3q2">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Tam giác $IAB$ có $IA = IB = R$ (bán kính đường tròn), do đó đây là tam giác cân tại $I$.<br>
+                Đề cho tam giác $IAB$ vuông, nên nó buộc phải vuông cân tại $I$.<br>
+                Gọi $H$ là trung điểm của đoạn $AB$, ta có $IH \perp AB$, suy ra $IH$ chính là khoảng cách từ tâm $I$ đến đường thẳng $\Delta$.<br>
+                Tính $IH = d(I, \Delta) = \frac{|3 - 2 + 1|}{\sqrt{1^2 + (-1)^2}} = \frac{2}{\sqrt{2}} = \sqrt{2}$.<br>
+                Trong tam giác vuông cân $IAB$, đường cao $IH$ ứng với cạnh huyền $AB$ nên thỏa mãn: $\cos 45^\circ = \frac{IH}{IA} \Rightarrow IA = \frac{IH}{\cos 45^\circ} = \frac{\sqrt{2}}{1/\sqrt{2}} = 2$.<br>
+                Vậy bán kính của đường tròn $(C)$ là $R = 2$.<br>
+                <b>Đáp án: 2</b>
+            </div>
+        </div>
+
+        <!-- P3 Q3 -->
+        <div class="question" id="p3q3-container">
+            <div><b>Câu 3:</b> Gọi $S$ là tập hợp các số tự nhiên có 3 chữ số. Lấy ngẫu nhiên 1 số từ tập hợp $S$. Tính xác suất để chọn được số có chữ số hàng trăm lớn hơn chữ số hàng chục, chữ số hàng chục lớn hơn chữ số hàng đơn vị (kết quả làm tròn đến hàng phần trăm).</div>
+            KQ: <input type="text" class="short-answer-input" id="p3q3">
+            <div class="solution" id="sol-p3q3">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Tập hợp $S$ gồm các số tự nhiên từ 100 đến 999. Số phần tử của $S$ là $n(\Omega) = 999 - 100 + 1 = 900$.<br>
+                Gọi số cần tìm có dạng $\overline{abc}$ thỏa mãn $a > b > c$.<br>
+                Vì các chữ số thỏa mãn điều kiện giảm dần nghiêm ngặt nên ba chữ số này phải phân biệt và được lấy từ tập $\{0, 1, 2, ..., 9\}$.<br>
+                Đồng thời, vì xếp giảm dần nên $a$ chắc chắn sẽ lớn hơn $c \ge 0$, do đó $a > 0$ tự động được thỏa mãn (không có số nào bắt đầu bằng 0).<br>
+                Mỗi cách chọn ra 3 chữ số khác nhau từ 10 chữ số $\{0, 1, ..., 9\}$ sẽ chỉ cho ra duy nhất một cách sắp xếp giảm dần $a > b > c$.<br>
+                Số lượng các số thỏa mãn điều kiện là: $C_{10}^3 = \frac{10 \times 9 \times 8}{3 \times 2 \times 1} = 120$.<br>
+                Xác suất cần tính: $P = \frac{120}{900} = \frac{12}{90} = \frac{2}{15} \approx 0,1333...$<br>
+                Làm tròn đến hàng phần trăm, ta được kết quả là $0,13$.<br>
+                <b>Đáp án: 0.13</b>
+            </div>
+        </div>
+
+        <!-- P3 Q4 -->
+        <div class="question" id="p3q4-container">
+            <div><b>Câu 4:</b> Trong mặt phẳng tọa độ $Oxy$, cho đường thẳng $\Delta: \begin{cases} x = 4 - t \\ y = -2 + 3t \end{cases}$. Gọi $M(a; b)$ là điểm nằm trên đường thẳng $\Delta$ sao cho độ dài đoạn thẳng $OM$ là nhỏ nhất. Tính tổng $a + b$.</div>
+            KQ: <input type="text" class="short-answer-input" id="p3q4">
+            <div class="solution" id="sol-p3q4">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Độ dài $OM$ nhỏ nhất khi $M$ là hình chiếu vuông góc của gốc tọa độ $O(0; 0)$ lên đường thẳng $\Delta$. Nghĩa là $OM \perp \Delta$.<br>
+                Đường thẳng $\Delta$ có vectơ chỉ phương $\vec{u} = (-1; 3)$.<br>
+                Điểm $M \in \Delta$ nên có tọa độ $M(4 - t; -2 + 3t)$. Khi đó $\vec{OM} = (4 - t; -2 + 3t)$.<br>
+                Do $OM \perp \Delta$ nên $\vec{OM} \cdot \vec{u} = 0 \Leftrightarrow (4 - t)(-1) + (-2 + 3t)(3) = 0$<br>
+                $\Leftrightarrow -4 + t - 6 + 9t = 0 \Leftrightarrow 10t = 10 \Rightarrow t = 1$.<br>
+                Thay $t = 1$ vào phương trình $M$, ta được $M(3; 1)$. Do đó $a = 3, b = 1$.<br>
+                Tổng $a + b = 3 + 1 = 4$.<br>
+                <b>Đáp án: 4</b>
+            </div>
+        </div>
+
+        <!-- P3 Q5 -->
+        <div class="question" id="p3q5-container">
+            <div><b>Câu 5:</b> Tìm số hạng không chứa $x$ trong khai triển $(x + \frac{2}{x})^4$.</div>
+            KQ: <input type="text" class="short-answer-input" id="p3q5">
+            <div class="solution" id="sol-p3q5">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Số hạng tổng quát trong khai triển là: $T_{k+1} = C_4^k \cdot x^{4-k} \cdot \left(\frac{2}{x}\right)^k = C_4^k \cdot 2^k \cdot x^{4-k-k} = C_4^k \cdot 2^k \cdot x^{4-2k}$.<br>
+                Số hạng không chứa $x$ tương ứng với số mũ của $x$ bằng 0, tức là: $4 - 2k = 0 \Rightarrow 2k = 4 \Rightarrow k = 2$.<br>
+                Thay $k = 2$ vào biểu thức hệ số, ta có giá trị của số hạng là: $C_4^2 \cdot 2^2 = 6 \cdot 4 = 24$.<br>
+                <b>Đáp án: 24</b>
+            </div>
+        </div>
+
+        <!-- P3 Q6 -->
+        <div class="question" id="p3q6-container">
+            <div><b>Câu 6:</b> Một mái vòm nhà hát có mặt cắt là hình nửa elip. Cho biết khoảng cách giữa hai tiêu điểm $F'F = 50$ m và chiều dài đường đi của một tia sáng từ $F'$ đến mái vòm rồi phản chiếu về $F$ là 100 m. Tính chiều cao của mái vòm theo đơn vị mét (kết quả làm tròn đến hàng phần mười).</div>
+            KQ: <input type="text" class="short-answer-input" id="p3q6">
+            <div class="solution" id="sol-p3q6">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Theo tính chất vật lí của elip, một tia sáng xuất phát từ tiêu điểm này khi chạm vào thành elip sẽ bị phản xạ và đi qua tiêu điểm kia.<br>
+                Gọi điểm phản xạ trên mái vòm là $M$. Quãng đường tia sáng di chuyển chính là $MF' + MF$.<br>
+                Theo định nghĩa của elip, tổng khoảng cách từ một điểm bất kỳ trên elip đến hai tiêu điểm luôn bằng hằng số $2a$.<br>
+                Ta có: $2a = MF' + MF = 100 \Rightarrow a = 50$.<br>
+                Khoảng cách giữa hai tiêu điểm (tiêu cự) là $2c = F'F = 50 \Rightarrow c = 25$.<br>
+                Chiều cao của mái vòm chính là bán trục bé $b$ của hình elip.<br>
+                Ta có hệ thức: $b^2 = a^2 - c^2 = 50^2 - 25^2 = 2500 - 625 = 1875$.<br>
+                Suy ra $b = \sqrt{1875} = 25\sqrt{3} \approx 43,301...$ (m).<br>
+                Làm tròn đến hàng phần mười, chiều cao là $43,3$ m.<br>
+                <b>Đáp án: 43.3</b>
+            </div>
+        </div>
+
+        <button type="button" class="btn-submit" id="btn-submit" onclick="submitQuiz()">KẾT THÚC</button>
+    </form>
+
+    <div id="result-container">
+        <h2>Kết quả làm bài</h2>
+        <h3 id="total-score">Điểm của bạn: 0 / 10</h3>
+        <p><i>Kéo lên trên để xem đáp án và lời giải chi tiết cho từng câu.</i></p>
+    </div>
+</div>
+
+<script>
+    const correctAnswers = {
+        // Phần 1
+        p1: { q1: 'C', q2: 'D', q3: 'A', q4: 'A', q5: 'D', q6: 'A', q7: 'B', q8: 'B', q9: 'C', q10: 'A', q11: 'B', q12: 'C' },
+        // Phần 2
+        p2: {
+            q1: { a: 'True', b: 'True', c: 'False', d: 'True' },
+            q2: { a: 'False', b: 'True', c: 'True', d: 'True' },
+            q3: { a: 'True', b: 'False', c: 'True', d: 'False' },
+            q4: { a: 'True', b: 'True', c: 'False', d: 'False' }
+        },
+        // Phần 3
+        p3: {
+            q1: ['7200'],
+            q2: ['2'],
+            q3: ['0.13', '0,13'],
+            q4: ['4'],
+            q5: ['24'],
+            q6: ['43.3', '43,3']
+        }
+    };
+
+    function submitQuiz() {
+        let totalScore = 0;
+        const form = document.getElementById('quizForm');
+
+        // Vô hiệu hóa form
+        const inputs = form.querySelectorAll('input');
+        inputs.forEach(input => input.disabled = true);
+        document.getElementById('btn-submit').disabled = true;
+
+        // Chấm Phần I (12 câu * 0.25đ)
+        for (let i = 1; i <= 12; i++) {
+            const selected = document.querySelector(`input[name="p1q${i}"]:checked`);
+            const correctAnswer = correctAnswers.p1[`q${i}`];
+            
+            // Highlight
+            const options = document.querySelectorAll(`input[name="p1q${i}"]`);
+            options.forEach(opt => {
+                if (opt.value === correctAnswer) {
+                    opt.parentElement.style.color = "var(--success)";
+                    opt.parentElement.style.fontWeight = "bold";
+                } else if (opt.checked && opt.value !== correctAnswer) {
+                    opt.parentElement.style.color = "var(--danger)";
+                }
+            });
+
+            if (selected && selected.value === correctAnswer) {
+                totalScore += 0.25;
+            }
+            // Hiển thị lời giải
+            document.getElementById(`sol-p1q${i}`).style.display = 'block';
+        }
+
+        // Chấm Phần II (4 câu * 1đ, chia tỉ lệ)
+        for (let i = 1; i <= 4; i++) {
+            let correctParts = 0;
+            const parts = ['a', 'b', 'c', 'd'];
+            parts.forEach(part => {
+                const selected = document.querySelector(`input[name="p2q${i}${part}"]:checked`);
+                const correctAnswer = correctAnswers.p2[`q${i}`][part];
+                
+                // Highlight row
+                const tr = document.querySelector(`input[name="p2q${i}${part}"]`).closest('tr');
+                if (selected) {
+                    if (selected.value === correctAnswer) {
+                        correctParts++;
+                        tr.style.backgroundColor = "#e6f4ea"; // Xanh nhẹ
+                    } else {
+                        tr.style.backgroundColor = "#fce8e6"; // Đỏ nhẹ
+                    }
+                } else {
+                    tr.style.backgroundColor = "#fce8e6"; // Không chọn coi như sai
+                }
+            });
+
+            // Tính điểm theo quy định
+            if (correctParts === 4) totalScore += 1.0;
+            else if (correctParts === 3) totalScore += 0.5;
+            else if (correctParts === 2) totalScore += 0.25;
+            else if (correctParts === 1) totalScore += 0.1;
+
+            // Hiển thị lời giải
+            document.getElementById(`sol-p2q${i}`).style.display = 'block';
+        }
+
+        // Chấm Phần III (6 câu * 0.5đ)
+        for (let i = 1; i <= 6; i++) {
+            const inputField = document.getElementById(`p3q${i}`);
+            const userAnswer = inputField.value.trim().replace(/\s/g, ''); // Xóa khoảng trắng
+            const correctArr = correctAnswers.p3[`q${i}`];
+
+            if (correctArr.includes(userAnswer)) {
+                totalScore += 0.5;
+                inputField.style.borderColor = "var(--success)";
+                inputField.style.backgroundColor = "#e6f4ea";
+            } else {
+                inputField.style.borderColor = "var(--danger)";
+                inputField.style.backgroundColor = "#fce8e6";
+            }
+
+            // Hiển thị lời giải
+            document.getElementById(`sol-p3q${i}`).style.display = 'block';
+        }
+
+        // Hiển thị kết quả
+        const resultContainer = document.getElementById('result-container');
+        resultContainer.style.display = 'block';
+        document.getElementById('total-score').innerText = `Điểm của bạn: ${totalScore.toFixed(2)} / 10`;
+
+        // Yêu cầu MathJax render lại các công thức trong phần lời giải vừa hiện
+        if (typeof MathJax !== 'undefined' && MathJax.typesetPromise) {
+            MathJax.typesetPromise().then(() => {
+                console.log('MathJax rendered solutions');
+            });
+        }
+    }
+</script>
+
+</body>
+</html>
